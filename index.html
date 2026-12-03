@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ervin – Portfolio</title>
+  <meta name="description" content="Portfolio von Ervin: Projekte, Fähigkeiten, Ausbildung und Kontakt.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Direkt zum Inhalt</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Hauptnavigation">
+      <a class="nav__brand" href="#top">Ervin<span class="nav__brand-dot">.</span></a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Menü öffnen</span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#about">Über mich</a></li>
+        <li><a class="nav__link" href="#skills">Fähigkeiten</a></li>
+        <li><a class="nav__link" href="#projects">Projekte</a></li>
+        <li><a class="nav__link" href="#education">Ausbildung</a></li>
+        <li><a class="nav__link nav__link--cta" href="#contact">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="hero__eyebrow">Hallo, ich bin</p>
+          <h1 class="hero__title">Ervin <span class="placeholder">[Nachname]</span></h1>
+          <p class="hero__lead">
+            <span class="placeholder">[Studiengang]</span> an der Berner Fachhochschule.
+            <span class="placeholder">[Ein Satz dazu, was dich antreibt oder worauf du dich spezialisierst.]</span>
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">Projekte ansehen</a>
+            <a class="btn btn--ghost" href="#contact">Kontakt aufnehmen</a>
+          </div>
+        </div>
+        <div class="hero__avatar" aria-hidden="true">
+          <!-- Platzhalter: Ersetze durch <img src="assets/img/profil.jpg" alt="Porträt von Ervin …">, falls du ein Foto möchtest -->
+          <span>E</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Über mich -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section__title" id="about-title">Über mich</h2>
+        <div class="about">
+          <p class="about__text">
+            <span class="placeholder">[Kurze Vorstellung in 3–5 Sätzen: Wer bist du, was studierst du, was interessiert dich, welche Ziele hast du?]</span>
+          </p>
+          <ul class="facts" aria-label="Kurzinfos">
+            <li class="facts__item"><span class="facts__label">Studium</span><span class="placeholder">[Studiengang, Semester]</span></li>
+            <li class="facts__item"><span class="facts__label">Hochschule</span>Berner Fachhochschule (BFH)</li>
+            <li class="facts__item"><span class="facts__label">Wohnort</span><span class="placeholder">[optional]</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fähigkeiten -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section__title" id="skills-title">Fähigkeiten</h2>
+        <div class="skills">
+          <article class="card skill-group">
+            <h3 class="card__title">Web</h3>
+            <ul class="tag-list">
+              <li class="tag">HTML</li>
+              <li class="tag">CSS</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag placeholder">[weitere]</li>
+            </ul>
+          </article>
+          <article class="card skill-group">
+            <h3 class="card__title">Werkzeuge</h3>
+            <ul class="tag-list">
+              <li class="tag">Git &amp; GitHub</li>
+              <li class="tag placeholder">[z. B. VS Code, Figma …]</li>
+            </ul>
+          </article>
+          <article class="card skill-group">
+            <h3 class="card__title">Weitere</h3>
+            <ul class="tag-list">
+              <li class="tag placeholder">[Sprachen, Methoden, Soft Skills …]</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projekte -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title" id="projects-title">Projekte</h2>
+
+        <div class="filter" role="group" aria-label="Projekte filtern">
+          <!-- Filterknöpfe werden aus den Projektdaten (js/projects.js) erzeugt -->
+        </div>
+
+        <p class="visually-hidden" id="project-count" aria-live="polite"></p>
+        <ul class="projects" id="project-list">
+          <!-- Projektkarten werden aus js/projects.js erzeugt -->
+        </ul>
+        <noscript><p>Die Projektliste benötigt JavaScript.</p></noscript>
+      </div>
+    </section>
+
+    <!-- Ausbildung -->
+    <section class="section section--alt" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <h2 class="section__title" id="education-title">Ausbildung</h2>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <p class="timeline__date"><span class="placeholder">[Jahr]</span> – heute</p>
+            <h3 class="timeline__title"><span class="placeholder">[Studiengang]</span></h3>
+            <p class="timeline__place">Berner Fachhochschule</p>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date"><span class="placeholder">[Jahr – Jahr]</span></p>
+            <h3 class="timeline__title"><span class="placeholder">[Vorherige Ausbildung, z. B. Lehre / Matura]</span></h3>
+            <p class="timeline__place"><span class="placeholder">[Schule / Betrieb]</span></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <div class="contact__intro">
+          <h2 class="section__title" id="contact-title">Kontakt</h2>
+          <p>Du hast eine Frage oder eine Idee für ein Projekt? Schreib mir eine Nachricht.</p>
+          <ul class="contact__links">
+            <li><a href="https://github.com/Ervin-14">Mein GitHub-Profil (Ervin-14)</a></li>
+            <li><a href="https://www.linkedin.com/in/ervin-ismajli-2b9947173/">Mein LinkedIn-Profil</a></li>
+          </ul>
+        </div>
+
+        <form class="form card" id="contact-form" novalidate>
+          <div class="form__field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="name-error">
+            <p class="form__error" id="name-error"></p>
+          </div>
+          <div class="form__field">
+            <label for="email">E-Mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="form__error" id="email-error"></p>
+          </div>
+          <div class="form__field">
+            <label for="message">Nachricht</label>
+            <textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="message-error"></textarea>
+            <p class="form__error" id="message-error"></p>
+          </div>
+          <button class="btn btn--primary" type="submit">Nachricht vorbereiten</button>
+          <p class="form__status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; <span id="year">2026</span> Ervin <span class="placeholder">[Nachname]</span></p>
+      <a href="#top">Nach oben</a>
+    </div>
+  </footer>
+
+  <!-- Projektdetails -->
+  <dialog class="dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog__content">
+      <button class="dialog__close" type="button" aria-label="Details schliessen">&times;</button>
+      <p class="dialog__category" id="dialog-category"></p>
+      <h3 class="dialog__title" id="dialog-title"></h3>
+      <p id="dialog-description"></p>
+      <ul class="tag-list" id="dialog-tags"></ul>
+      <p class="dialog__links" id="dialog-links"></p>
+    </div>
+  </dialog>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
