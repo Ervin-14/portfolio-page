@@ -150,8 +150,8 @@ function initProjects(projects) {
 }
 
 /* ---------- 4. Kontaktformular ---------- */
-// PLATZHALTER: Hier deine öffentliche Kontaktadresse eintragen.
-const CONTACT_EMAIL = "";
+// Öffentliche Kontaktadresse: Formular öffnet eine vorausgefüllte E-Mail an diese Adresse
+const CONTACT_EMAIL = "ervinismajli@hotmail.com";
 
 function initContactForm() {
   const form = document.getElementById("contact-form");

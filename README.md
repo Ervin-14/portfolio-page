@@ -9,6 +9,7 @@ Persönliche Portfolioseite, erstellt im Rahmen eines Moduls an der Berner Fachh
 - Vorstellung, Fähigkeiten, Projekte, Ausbildung und Kontakt
 - Projektfilter und Projektdetails in einem Dialog (Daten in `js/projects.js`)
 - Clientseitige Prüfung des Kontaktformulars
+- Heller und dunkler Modus (folgt dem Betriebssystem, eigene Wahl wird gespeichert)
 - Responsives Layout mit CSS Grid, Flexbox und Media Queries (Mobile, Tablet, Desktop)
 
 ## Struktur
@@ -18,6 +19,8 @@ index.html        Seitenstruktur
 css/style.css     Gestaltung und Media Queries
 js/projects.js    Projektdaten (hier neue Projekte eintragen)
 js/main.js        Navigation, Projektfilter, Dialog, Formularprüfung
+js/theme.js       Heller/dunkler Modus
+assets/           Favicon
 ```
 
 ## Lokal ansehen

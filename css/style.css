@@ -15,6 +15,12 @@
   --color-border: #cbd5e1;
   --color-error: #b91c1c;
   --color-dark: #0f172a;
+  --color-surface: #ffffff;
+  --color-on-accent: #ffffff;
+  --color-header: rgb(255 255 255 / 0.92);
+  --color-footer: #0f172a;
+
+  color-scheme: light;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius: 12px;
@@ -22,6 +28,26 @@
   --container: 1100px;
   --space: clamp(1rem, 3vw, 1.5rem);
   --header-height: 4rem;
+}
+
+/* Dunkles Farbschema: wird über data-theme="dark" am <html> aktiviert (js/theme.js) */
+:root[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-bg-alt: #111c33;
+  --color-text: #e2e8f0;
+  --color-muted: #a3b1c6;
+  --color-accent: #818cf8;
+  --color-accent-hover: #a5b4fc;
+  --color-accent-soft: #272a5c;
+  --color-border: #334155;
+  --color-error: #f87171;
+  --color-surface: #1e293b;
+  --color-on-accent: #0f172a;
+  --color-header: rgb(15 23 42 / 0.9);
+  --color-footer: #020617;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+
+  color-scheme: dark;
 }
 
 /* ---------- Basis ---------- */
@@ -167,13 +193,13 @@ img {
 
 .btn--primary {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .btn--primary:hover {
   background: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
-  color: #fff;
+  color: var(--color-on-accent);
   transform: translateY(-1px);
 }
 
@@ -195,11 +221,11 @@ img {
 
 .btn--small:hover {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .card {
-  background: var(--color-bg);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -233,7 +259,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(255 255 255 / 0.92);
+  background: var(--color-header);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -260,7 +286,7 @@ img {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  margin: 0;
+  margin: 0 0.75rem 0 auto;
   padding: 0;
   list-style: none;
 }
@@ -282,23 +308,61 @@ img {
 
 .nav__link--cta {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .nav__link--cta:hover,
 .nav__link--cta.is-active {
   background: var(--color-accent-hover);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
+/* Rechte Seite der Navigation: Menü und Farbschema-Schalter */
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle,
 .nav__toggle {
-  display: none;
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--color-border);
   border-radius: 8px;
   background: transparent;
+  color: var(--color-text);
   cursor: pointer;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+}
+
+.theme-toggle:hover,
+.nav__toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Im hellen Modus den Mond zeigen, im dunklen die Sonne */
+.theme-toggle__sun,
+:root[data-theme="dark"] .theme-toggle__moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__sun {
+  display: block;
+}
+
+.nav__toggle {
+  display: none;
 }
 
 .nav__toggle-bar,
@@ -387,7 +451,7 @@ img {
   width: clamp(10rem, 22vw, 15rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-accent), #7c3aed);
+  background: linear-gradient(135deg, #4338ca, #7c3aed);
   box-shadow: var(--shadow);
   color: #fff;
   font-size: clamp(4rem, 9vw, 6rem);
@@ -456,7 +520,7 @@ img {
   padding: 0.45rem 1.1rem;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: var(--color-bg);
+  background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
   font-size: 0.95rem;
@@ -471,7 +535,7 @@ img {
 .filter__button[aria-pressed="true"] {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .projects {
@@ -524,6 +588,8 @@ img {
   padding: 0;
   border: none;
   border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
   box-shadow: 0 20px 60px rgb(15 23 42 / 0.3);
 }
 
@@ -704,7 +770,7 @@ img {
 /* ---------- Footer ---------- */
 .site-footer {
   padding-block: 2rem;
-  background: var(--color-dark);
+  background: var(--color-footer);
   color: #e2e8f0;
 }
 
