@@ -30,5 +30,4 @@ GitHub Pages veröffentlicht den Branch `main` aus dem Hauptverzeichnis (`/`).
 
 ## Hinweis zur KI-Unterstützung
 
-<!-- An die Vorgaben des Moduls anpassen -->
-Beim Grundgerüst (HTML-Struktur, CSS-Layout und JavaScript-Funktionen) wurde ich von einem KI-Assistenten (Claude) unterstützt. Inhalte, Anpassungen und Prüfung stammen von mir.
+Bei der Umsetzung dieser Seite hat mich ein KI-Assistent (Claude) unterstützt. Ich bin dabei schrittweise vorgegangen: Claude hat jeweils einen Teil umgesetzt, ich habe das Ergebnis kontrolliert und danach den nächsten Schritt angestossen. Die persönlichen Inhalte stammen aus meinem Lebenslauf und meinen eigenen Angaben. Commits, an denen Claude beteiligt war, sind mit `Co-Authored-By: Claude` gekennzeichnet.
