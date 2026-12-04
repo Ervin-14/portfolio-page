@@ -33,4 +33,4 @@ GitHub Pages veröffentlicht den Branch `main` aus dem Hauptverzeichnis (`/`).
 
 ## Hinweis zur KI-Unterstützung
 
-Bei der Umsetzung dieser Seite hat mich ein KI-Assistent (Claude) unterstützt. Ich bin dabei schrittweise vorgegangen: Claude hat jeweils einen Teil umgesetzt, ich habe das Ergebnis kontrolliert und danach den nächsten Schritt angestossen. Die persönlichen Inhalte stammen aus meinem Lebenslauf und meinen eigenen Angaben. Commits, an denen Claude beteiligt war, sind mit `Co-Authored-By: Claude` gekennzeichnet.
+Bei der Umsetzung dieser Seite hat mich ein KI-Assistent (Claude) unterstützt. Ich bin dabei schrittweise vorgegangen: Claude hat jeweils einen Teil umgesetzt, ich habe das Ergebnis kontrolliert und danach den nächsten Schritt angestossen. Die persönlichen Inhalte stammen aus meinem Lebenslauf und meinen eigenen Angaben. Für die Seite und ihren Inhalt stehe ich als Autor ein.
