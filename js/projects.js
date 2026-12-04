@@ -3,7 +3,8 @@
  * Neue Projekte einfach als weiteres Objekt in die Liste eintragen.
  * Die Filterknöpfe entstehen automatisch aus den Werten von "category".
  *
- * PLATZHALTER: Alle Einträge unten durch deine echten Projekte ersetzen.
+ * Quelle der Praxis-Einträge: Lebenslauf und Arbeitszeugnisse.
+ * Studienprojekte der BFH können mit category: "Studium" ergänzt werden.
  */
 const PROJECTS = [
   {
@@ -16,19 +17,30 @@ const PROJECTS = [
     links: [{ label: "Quellcode auf GitHub", url: "https://github.com/Ervin-14/portfolio-page" }],
   },
   {
-    title: "[Projekt 2 – Platzhalter]",
-    category: "[Kategorie]",
-    summary: "[Kurzbeschreibung in einem Satz]",
-    description: "[Ausführliche Beschreibung: Ziel, deine Rolle, Vorgehen, Ergebnis]",
-    tags: ["[Technologie]"],
+    title: "Dashboards in BMC Helix",
+    category: "Praxis",
+    summary: "Dashboards nach Auftrag erstellt, analysiert und optimiert (die Mobiliar).",
+    description:
+      "Als IT-Nachwuchs bei der Mobiliar habe ich Dashboards in BMC Helix nach Auftrag erstellt und analysiert. Dazu gehörten auch Formulare in BMC Helix, die Pflege der BMC-Remedy-Datenbanken, Test-Releases mit eigenen Testfällen sowie die Dokumentation in Jira und Confluence.",
+    tags: ["BMC Helix", "BMC Remedy", "Jira", "Confluence"],
     links: [],
   },
   {
-    title: "[Projekt 3 – Platzhalter]",
-    category: "[Kategorie]",
-    summary: "[Kurzbeschreibung in einem Satz]",
-    description: "[Ausführliche Beschreibung: Ziel, deine Rolle, Vorgehen, Ergebnis]",
-    tags: ["[Technologie]"],
+    title: "REST-API-Calls und Incident-Management",
+    category: "Praxis",
+    summary: "REST-API-Calls mit Postman und Mitarbeit im Incident- und Change-Management (die Mobiliar).",
+    description:
+      "Im IT-Betrieb der Mobiliar habe ich REST-API-Calls mit Postman durchgeführt und im Incident- und Change-Management mitgearbeitet. Ausserdem habe ich die CMDB gepflegt und einen Monat im Service Desk gearbeitet.",
+    tags: ["Postman", "REST-API", "CMDB", "ITSM"],
+    links: [],
+  },
+  {
+    title: "Projekt OMS",
+    category: "Praxis",
+    summary: "Tests in der Syrius-Testumgebung und Jira-Tickets für Optimierungen (Visana).",
+    description:
+      "Bei Visana habe ich im Projekt OMS in der Syrius-Testumgebung gearbeitet, neue Korrespondenzen kontrolliert und Jira-Tickets für Optimierungen inklusive Testfällen und Dokumentation erstellt.",
+    tags: ["Syrius", "Testing", "Jira"],
     links: [],
   },
 ];

@@ -623,6 +623,11 @@ img {
   color: var(--color-muted);
 }
 
+.timeline__text {
+  max-width: 46rem;
+  margin: 0.5rem 0 0;
+}
+
 /* ---------- Kontakt ---------- */
 .contact {
   display: grid;
@@ -732,8 +737,8 @@ img {
   }
 }
 
-/* Mobile: Navigation als ausklappbares Menü */
-@media (max-width: 720px) {
+/* Schmale Bildschirme: Navigation als ausklappbares Menü */
+@media (max-width: 860px) {
   .nav__toggle {
     display: grid;
     place-items: center;

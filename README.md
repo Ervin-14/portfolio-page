@@ -1,4 +1,4 @@
-# Portfolio – Ervin
+# Portfolio – Ervin Ismajli
 
 Persönliche Portfolioseite, erstellt im Rahmen eines Moduls an der Berner Fachhochschule.
 
