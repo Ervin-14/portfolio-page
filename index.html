@@ -4,275 +4,160 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ervin Ismajli – Portfolio</title>
-  <meta name="description" content="Portfolio von Ervin Ismajli, Student der Wirtschaftsinformatik an der BFH: Projekte, Fähigkeiten, Erfahrung und Kontakt.">
-  <meta name="theme-color" content="#4338ca">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Ervin Ismajli – Portfolio">
-  <meta property="og:description" content="Student der Wirtschaftsinformatik an der Berner Fachhochschule: Projekte, Fähigkeiten, Erfahrung und Kontakt.">
-  <meta property="og:url" content="https://ervin-14.github.io/portfolio-page/">
-  <meta property="og:locale" content="de_CH">
+  <meta name="description" content="Portfolio von Ervin Ismajli, Student der Wirtschaftsinformatik an der Berner Fachhochschule.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <!-- Farbschema vor dem ersten Zeichnen setzen, damit die Seite nicht aufblitzt -->
-  <script src="js/theme.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Direkt zum Inhalt</a>
 
-  <header class="site-header">
-    <nav class="nav container" aria-label="Hauptnavigation">
-      <a class="nav__brand" href="#top">Ervin<span class="nav__brand-dot">.</span></a>
-
-      <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="#about">Über mich</a></li>
-        <li><a class="nav__link" href="#skills">Fähigkeiten</a></li>
-        <li><a class="nav__link" href="#projects">Projekte</a></li>
-        <li><a class="nav__link" href="#experience">Erfahrung</a></li>
-        <li><a class="nav__link" href="#education">Ausbildung</a></li>
-        <li><a class="nav__link nav__link--cta" href="#contact">Kontakt</a></li>
-      </ul>
-
-      <div class="nav__actions">
-        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dunkles Farbschema">
-          <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-          <span class="nav__toggle-bar" aria-hidden="true"></span>
-          <span class="visually-hidden">Menü öffnen</span>
-        </button>
-      </div>
+  <header>
+    <nav aria-label="Hauptnavigation">
+      <a href="#about">Über mich</a>
+      <a href="#projects">Projekte</a>
+      <a href="#experience">Werdegang</a>
+      <a href="#skills">Fähigkeiten</a>
+      <a href="#contact">Kontakt</a>
     </nav>
+    <button id="theme-button" type="button">Dunkel</button>
   </header>
 
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="top">
-      <div class="container hero__inner">
-        <div class="hero__text">
-          <p class="hero__eyebrow">Hallo, ich bin</p>
-          <h1 class="hero__title">Ervin Ismajli</h1>
-          <p class="hero__lead">
-            Ich studiere Wirtschaftsinformatik an der Berner Fachhochschule.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#projects">Projekte ansehen</a>
-            <a class="btn btn--ghost" href="#contact">Kontakt aufnehmen</a>
-          </div>
-        </div>
-        <div class="hero__avatar">
-          <img src="assets/img/profil.jpg" alt="Porträt von Ervin Ismajli" width="454" height="454">
-        </div>
+  <main>
+    <section id="about" class="intro">
+      <img src="assets/img/profil.jpg" alt="Porträt von Ervin Ismajli" width="454" height="454">
+      <div>
+        <h1>Ervin Ismajli</h1>
+        <p>
+          Ich bin 25 Jahre alt und studiere zurzeit im 7. Semester Wirtschaftsinformatik
+          (heute Digital Business &amp; AI) an der Berner Fachhochschule.
+        </p>
+        <p>
+          Neben Studium und Arbeit verbringe ich meine Zeit gerne mit meiner Familie und
+          meinen Freunden und spiele Fussball.
+        </p>
       </div>
     </section>
 
-    <!-- Über mich -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <h2 class="section__title" id="about-title">Über mich</h2>
-        <div class="about">
-          <div class="about__text">
-            <p>
-              Ich bin Ervin Ismajli, 25 Jahre alt, und studiere zurzeit Wirtschaftsinformatik
-              an der Berner Fachhochschule.
-            </p>
-            <p>
-              Neben Studium und Arbeit verbringe ich meine Zeit gerne mit meiner Familie und
-              meinen Freunden und spiele Fussball.
-            </p>
-          </div>
-          <ul class="facts" aria-label="Kurzinfos">
-            <li class="facts__item"><span class="facts__label">Studium</span>BSc Wirtschaftsinformatik (heute Digital Business &amp; AI), 7. Semester</li>
-            <li class="facts__item"><span class="facts__label">Hochschule</span>Berner Fachhochschule (BFH)</li>
-            <li class="facts__item"><span class="facts__label">Bachelorarbeit</span>GenAI in der öffentlichen Verwaltung</li>
-            <li class="facts__item"><span class="facts__label">Sprachen</span>Deutsch und Albanisch (Muttersprachen), Englisch (B2 First), Französisch (B1 DELF)</li>
-          </ul>
-        </div>
+    <section id="projects">
+      <h2>Projekte</h2>
+
+      <div class="filter" role="group" aria-label="Projekte filtern">
+        <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
+        <button type="button" data-filter="studium" aria-pressed="false">Studium</button>
+        <button type="button" data-filter="praxis" aria-pressed="false">Praxis</button>
+      </div>
+
+      <div class="projects">
+        <article class="project" data-category="studium">
+          <h3>Bachelorarbeit: GenAI in der Verwaltung</h3>
+          <p>Wie bewerten IT-Projektleitende Anwendungen mit generativer KI?</p>
+          <details>
+            <summary>Mehr erfahren</summary>
+            <p>Ich untersuche mit qualitativen Interviews, welche Kriterien in der Schweizer Verwaltung wichtig sind, wenn GenAI-Anwendungen Dokumente zusammenfassen und aufbereiten.</p>
+          </details>
+        </article>
+
+        <article class="project" data-category="studium">
+          <h3>Portfolio-Webseite</h3>
+          <p>Diese Seite mit HTML, CSS und JavaScript.</p>
+          <details>
+            <summary>Mehr erfahren</summary>
+            <p>Die Seite ist responsiv und wird über GitHub Pages veröffentlicht. <a href="https://github.com/Ervin-14/portfolio-page">Code auf GitHub ansehen</a></p>
+          </details>
+        </article>
+
+        <article class="project" data-category="praxis">
+          <h3>Dashboards in BMC Helix</h3>
+          <p>Dashboards und Formulare für die Mobiliar.</p>
+          <details>
+            <summary>Mehr erfahren</summary>
+            <p>Ich habe Dashboards nach Auftrag erstellt und analysiert, Test-Releases mit Testfällen durchgeführt und alles in Jira und Confluence dokumentiert.</p>
+          </details>
+        </article>
+
+        <article class="project" data-category="praxis">
+          <h3>Projekt OMS</h3>
+          <p>Tests in der Syrius-Umgebung bei Visana.</p>
+          <details>
+            <summary>Mehr erfahren</summary>
+            <p>Ich habe neue Korrespondenzen kontrolliert und Jira-Tickets mit Testfällen für Optimierungen erstellt.</p>
+          </details>
+        </article>
       </div>
     </section>
 
-    <!-- Fähigkeiten -->
-    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <h2 class="section__title" id="skills-title">Fähigkeiten</h2>
-        <div class="skills">
-          <article class="card skill-group">
-            <h3 class="card__title">IT &amp; Systeme</h3>
-            <ul class="tag-list">
-              <li class="tag">BMC Helix</li>
-              <li class="tag">CMDB</li>
-              <li class="tag">SQL</li>
-              <li class="tag">REST-APIs mit Postman</li>
-              <li class="tag">SAP (Ticketing &amp; HR)</li>
-              <li class="tag">Syrius</li>
-            </ul>
-          </article>
-          <article class="card skill-group">
-            <h3 class="card__title">Werkzeuge</h3>
-            <ul class="tag-list">
-              <li class="tag">Jira</li>
-              <li class="tag">Confluence</li>
-              <li class="tag">MS Office</li>
-              <li class="tag">Git &amp; GitHub</li>
-              <li class="tag">HTML, CSS, JavaScript</li>
-            </ul>
-          </article>
-          <article class="card skill-group">
-            <h3 class="card__title">Methoden</h3>
-            <ul class="tag-list">
-              <li class="tag">Agiles Arbeiten</li>
-              <li class="tag">Kanban</li>
-              <li class="tag">Requirements Engineering</li>
-              <li class="tag">Incident- &amp; Change-Management</li>
-            </ul>
-          </article>
-          <article class="card skill-group">
-            <h3 class="card__title">Persönlich</h3>
-            <ul class="tag-list">
-              <li class="tag">Analytisches Denken</li>
-              <li class="tag">Kundenorientiertes Arbeiten</li>
-            </ul>
-          </article>
-        </div>
-      </div>
+    <section id="experience">
+      <h2>Werdegang</h2>
+
+      <h3>Arbeit</h3>
+      <dl>
+        <dt>09/2026 – heute</dt>
+        <dd><strong>Kundenbetreuer (temporär)</strong>, Visana<br>Mutationen von Stammdaten, Anliegen zu Franchise und Modellwechsel, allgemeine Produktauskünfte</dd>
+
+        <dt>08/2023 – 10/2025</dt>
+        <dd><strong>IT-Nachwuchs (60 %)</strong>, die Mobiliar<br>BMC Helix, REST-APIs mit Postman, Incident- und Change-Management</dd>
+
+        <dt>01/2021 – 06/2023</dt>
+        <dd><strong>Sachbearbeiter In-/Exkasso</strong>, Visana<br>Zahlungsverkehr und Auskünfte an Kundschaft und Partner</dd>
+
+        <dt>10/2019 – 08/2020</dt>
+        <dd><strong>Sachbearbeiter Stammdaten</strong>, Eidgenössische Steuerverwaltung<br>Pflege von Partnerdaten in Steuerapplikationen</dd>
+
+        <dt>08/2016 – 07/2019</dt>
+        <dd><strong>Lehre als Kaufmann EFZ</strong>, T-Systems Schweiz<br>Human Resources, SAP, Procurement und Facility Management</dd>
+      </dl>
+
+      <h3>Ausbildung</h3>
+      <dl>
+        <dt>08/2023 – heute</dt>
+        <dd><strong>BSc Digital Business &amp; AI</strong>, Berner Fachhochschule</dd>
+
+        <dt>08/2020 – 07/2021</dt>
+        <dd><strong>Berufsmaturität Typ Wirtschaft</strong>, WKS KV Bern</dd>
+
+        <dt>08/2016 – 07/2019</dt>
+        <dd><strong>Kaufmann E-Profil</strong>, WKS KV Bern</dd>
+      </dl>
     </section>
 
-    <!-- Projekte -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <h2 class="section__title" id="projects-title">Projekte</h2>
-
-        <div class="filter" role="group" aria-label="Projekte filtern">
-          <!-- Filterknöpfe werden aus den Projektdaten (js/projects.js) erzeugt -->
-        </div>
-
-        <p class="visually-hidden" id="project-count" aria-live="polite"></p>
-        <ul class="projects" id="project-list">
-          <!-- Projektkarten werden aus js/projects.js erzeugt -->
-        </ul>
-        <noscript><p>Die Projektliste benötigt JavaScript.</p></noscript>
-      </div>
+    <section id="skills">
+      <h2>Fähigkeiten</h2>
+      <dl>
+        <dt>IT</dt>
+        <dd>SQL, REST-APIs, HTML, CSS, JavaScript, Git</dd>
+        <dt>Programme</dt>
+        <dd>BMC Helix, CMDB, SAP, Syrius, Jira, Confluence, MS Office</dd>
+        <dt>Methoden</dt>
+        <dd>Agiles Arbeiten, Kanban, Requirements Engineering</dd>
+        <dt>Sprachen</dt>
+        <dd>Deutsch und Albanisch (Muttersprachen), Englisch (B2), Französisch (B1)</dd>
+      </dl>
     </section>
 
-    <!-- Berufserfahrung -->
-    <section class="section section--alt" id="experience" aria-labelledby="experience-title">
-      <div class="container">
-        <h2 class="section__title" id="experience-title">Berufserfahrung</h2>
-        <ol class="timeline">
-          <li class="timeline__item">
-            <p class="timeline__date">09/2026 – heute</p>
-            <h3 class="timeline__title">Kundenbetreuer (temporär, 100 %)</h3>
-            <p class="timeline__place">Visana</p>
-            <p class="timeline__text">Einfache Mutationen von Stammdaten, Bearbeitung von Kundenanliegen wie Franchise-Anpassungen und Modellwechsel sowie allgemeine Auskünfte zu Versicherungsprodukten.</p>
-          </li>
-          <li class="timeline__item">
-            <p class="timeline__date">08/2023 – 10/2025</p>
-            <h3 class="timeline__title">IT-Nachwuchs (60 %)</h3>
-            <p class="timeline__place">die Mobiliar, Bern</p>
-            <p class="timeline__text">BMC-Helix-Dashboards, REST-API-Calls mit Postman, Incident- und Change-Management, Test-Releases, Pflege der CMDB, Dokumentation in Confluence, Arbeit mit Kanban.</p>
-          </li>
-          <li class="timeline__item">
-            <p class="timeline__date">01/2021 – 06/2023</p>
-            <h3 class="timeline__title">Sachbearbeiter In-/Exkasso, Zahlungsverkehr</h3>
-            <p class="timeline__place">Visana Services AG, Bern</p>
-            <p class="timeline__text">Verbuchung von Zahlungseingängen, Rückverfolgung von Auszahlungen, Auskünfte an Kundschaft und Partner, Mitarbeit im Projekt OMS.</p>
-          </li>
-          <li class="timeline__item">
-            <p class="timeline__date">10/2019 – 08/2020</p>
-            <h3 class="timeline__title">Sachbearbeiter Stammdatenverwaltung</h3>
-            <p class="timeline__place">Eidgenössische Steuerverwaltung, Bern</p>
-            <p class="timeline__text">Pflege von Partnerdaten in Steuerapplikationen und Validierung von Abrechnungsformularen der Mehrwertsteuer.</p>
-          </li>
-          <li class="timeline__item">
-            <p class="timeline__date">08/2016 – 07/2019</p>
-            <h3 class="timeline__title">Kaufmann EFZ (Lehre)</h3>
-            <p class="timeline__place">T-Systems Schweiz AG, Zollikofen</p>
-            <p class="timeline__text">Human Resources, SAP, Procurement und Facility Management.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
+    <section id="contact">
+      <h2>Kontakt</h2>
+      <p>
+        Schreib mir über das Formular oder besuche mich auf
+        <a href="https://www.linkedin.com/in/ervin-ismajli-2b9947173/">LinkedIn</a> und
+        <a href="https://github.com/Ervin-14">GitHub</a>.
+      </p>
 
-    <!-- Ausbildung -->
-    <section class="section" id="education" aria-labelledby="education-title">
-      <div class="container">
-        <h2 class="section__title" id="education-title">Ausbildung</h2>
-        <ol class="timeline">
-          <li class="timeline__item">
-            <p class="timeline__date">08/2023 – heute</p>
-            <h3 class="timeline__title">Bachelor of Science in Digital Business &amp; AI</h3>
-            <p class="timeline__place">Berner Fachhochschule, Bern (ehemals Wirtschaftsinformatik)</p>
-          </li>
-          <li class="timeline__item">
-            <p class="timeline__date">08/2020 – 07/2021</p>
-            <h3 class="timeline__title">Berufsmaturität Typ Wirtschaft</h3>
-            <p class="timeline__place">Wirtschafts- und Kaderschule KV Bern</p>
-          </li>
-          <li class="timeline__item">
-            <p class="timeline__date">08/2016 – 07/2019</p>
-            <h3 class="timeline__title">Kaufmann E-Profil</h3>
-            <p class="timeline__place">Wirtschafts- und Kaderschule KV Bern</p>
-          </li>
-        </ol>
-      </div>
-    </section>
+      <form id="contact-form">
+        <label for="name">Name</label>
+        <input id="name" type="text" autocomplete="name" required>
 
-    <!-- Kontakt -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container contact">
-        <div class="contact__intro">
-          <h2 class="section__title" id="contact-title">Kontakt</h2>
-          <p>Du hast eine Frage oder eine Idee für ein Projekt? Schreib mir eine Nachricht.</p>
-          <ul class="contact__links">
-            <li><a href="mailto:ervinismajli@hotmail.com">E-Mail an ervinismajli@hotmail.com</a></li>
-            <li><a href="https://github.com/Ervin-14">Mein GitHub-Profil (Ervin-14)</a></li>
-            <li><a href="https://www.linkedin.com/in/ervin-ismajli-2b9947173/">Mein LinkedIn-Profil</a></li>
-          </ul>
-        </div>
+        <label for="message">Nachricht</label>
+        <textarea id="message" rows="5" required minlength="10"></textarea>
 
-        <form class="form card" id="contact-form" novalidate>
-          <div class="form__field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="name-error">
-            <p class="form__error" id="name-error"></p>
-          </div>
-          <div class="form__field">
-            <label for="email">E-Mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
-            <p class="form__error" id="email-error"></p>
-          </div>
-          <div class="form__field">
-            <label for="message">Nachricht</label>
-            <textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="message-error"></textarea>
-            <p class="form__error" id="message-error"></p>
-          </div>
-          <button class="btn btn--primary" type="submit">Nachricht vorbereiten</button>
-          <p class="form__status" id="form-status" role="status"></p>
-        </form>
-      </div>
+        <button type="submit">E-Mail öffnen</button>
+        <p id="form-status" role="status"></p>
+      </form>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p>&copy; <span id="year">2026</span> Ervin Ismajli</p>
-      <a href="#top">Nach oben</a>
-    </div>
+  <footer>
+    <p>© 2026 Ervin Ismajli</p>
   </footer>
 
-  <!-- Projektdetails -->
-  <dialog class="dialog" id="project-dialog" aria-labelledby="dialog-title">
-    <div class="dialog__content">
-      <button class="dialog__close" type="button" aria-label="Details schliessen">&times;</button>
-      <p class="dialog__category" id="dialog-category"></p>
-      <h3 class="dialog__title" id="dialog-title"></h3>
-      <p id="dialog-description"></p>
-      <ul class="tag-list" id="dialog-tags"></ul>
-      <p class="dialog__links" id="dialog-links"></p>
-    </div>
-  </dialog>
-
-  <script src="js/projects.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
