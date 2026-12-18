@@ -1,0 +1,50 @@
+[
+  {
+    "title": "GenAI in der öffentlichen Verwaltung",
+    "category": "studium",
+    "label": "Studium · Bachelorarbeit",
+    "summary": "Ich untersuche, wie IT-Projektleitende Anwendungen mit generativer KI bewerten.",
+    "details": "Dafür führe ich Interviews mit Projektleitenden aus der Schweizer Verwaltung. Es geht um Anwendungen, die Dokumente zusammenfassen und aufbereiten."
+  },
+  {
+    "title": "Prozessoptimierung für ein Schweizer Unternehmen",
+    "category": "studium",
+    "label": "Studium · WPRO",
+    "summary": "In diesem Projekt ging es darum, die Abläufe eines Unternehmens zu verbessern."
+  },
+  {
+    "title": "Change and Transformation Projects",
+    "category": "studium",
+    "label": "Studium · SPM2",
+    "summary": "In dieser Arbeit habe ich mich mit Change-Management beschäftigt."
+  },
+  {
+    "title": "Portfolio-Webseite",
+    "category": "studium",
+    "label": "Studium · Web Engineering",
+    "summary": "Diese Seite ist mit HTML, CSS und JavaScript gebaut und läuft über GitHub Pages.",
+    "details": "Die Seite passt sich jeder Bildschirmgrösse an. Die Projekte werden aus einer JSON-Datei geladen, und das Diagramm zum Studium nutzt Chart.js. Wer „Bewegung reduzieren“ eingestellt hat, sieht keine Animationen.",
+    "link": { "text": "Code auf GitHub ansehen", "url": "https://github.com/Ervin-14/portfolio-page" }
+  },
+  {
+    "title": "Dashboards in BMC Helix",
+    "category": "praxis",
+    "label": "Praxis · die Mobiliar",
+    "summary": "Bei der Mobiliar habe ich Dashboards und Formulare erstellt und ausgewertet.",
+    "details": "Ich habe auch neue Versionen mit eigenen Testfällen getestet, Datenbanken gepflegt und alles in Jira und Confluence dokumentiert."
+  },
+  {
+    "title": "Projekt OMS",
+    "category": "praxis",
+    "label": "Praxis · Visana",
+    "summary": "Bei Visana habe ich im Projekt OMS neue Funktionen in Syrius getestet.",
+    "details": "Ich habe neue Korrespondenzen kontrolliert und Jira-Tickets mit Testfällen für Optimierungen erstellt."
+  },
+  {
+    "title": "Lernendenprojekte",
+    "category": "praxis",
+    "label": "Praxis · T-Systems",
+    "summary": "Während der Lehre war ich in mehreren Projekten Projektleiter oder Projektmitarbeiter.",
+    "details": "Ich habe bei der Gesundheitsaktion „Fit@T“ mitgearbeitet und Kundinnen und Kunden an Messen betreut. Ausserdem habe ich Präsentationen und den Social Day für die Lernenden organisiert."
+  }
+]

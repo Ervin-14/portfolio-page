@@ -95,25 +95,138 @@ const revealObserver = new IntersectionObserver(
 );
 document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 
-// ===== Projekte filtern =====
+// ===== Projekte aus data/projects.json laden und anzeigen =====
+const projectList = document.querySelector("#project-list");
 const filterButtons = document.querySelectorAll("[data-filter]");
-const projects = document.querySelectorAll(".project");
 const projectCount = document.querySelector("#project-count");
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-    let visible = 0;
+// Hilfsfunktion: Element mit Klasse und Text erstellen (textContent schützt vor HTML im Text)
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
 
-    projects.forEach((project) => {
-      const show = filter === "alle" || project.dataset.category === filter;
-      project.hidden = !show;
-      if (show) visible++;
-    });
+function createProjectCard(project) {
+  const card = createElement("article", "card project");
+  card.dataset.category = project.category;
+  card.append(
+    createElement("p", "tag", project.label),
+    createElement("h3", "", project.title),
+    createElement("p", "", project.summary)
+  );
 
-    filterButtons.forEach((other) => other.setAttribute("aria-pressed", other === button));
-    projectCount.textContent = `${visible} Projekte angezeigt`;
+  if (project.details) {
+    const details = createElement("details");
+    const text = createElement("p", "", project.details + " ");
+    if (project.link) {
+      const link = createElement("a", "", project.link.text);
+      link.href = project.link.url;
+      text.append(link);
+    }
+    details.append(createElement("summary", "", "Mehr erfahren"), text);
+    card.append(details);
+  }
+  return card;
+}
+
+function filterProjects(filter) {
+  const cards = projectList.querySelectorAll(".project");
+  let visible = 0;
+  cards.forEach((card) => {
+    const show = filter === "alle" || card.dataset.category === filter;
+    card.hidden = !show;
+    if (show) visible++;
   });
+  filterButtons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.filter === filter));
+  projectCount.textContent = `${visible} Projekte angezeigt`;
+}
+
+async function loadProjects() {
+  try {
+    const response = await fetch("data/projects.json");
+    if (!response.ok) throw new Error(response.status);
+    const projects = await response.json();
+    projectList.replaceChildren(...projects.map(createProjectCard));
+  } catch {
+    projectList.replaceChildren(createElement("p", "note", "Die Projekte konnten nicht geladen werden."));
+  } finally {
+    projectList.removeAttribute("aria-busy");
+  }
+}
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => filterProjects(button.dataset.filter));
+});
+loadProjects();
+
+// ===== Diagramm: ECTS nach Modulgruppe (Chart.js, Daten aus data/ects.json) =====
+let ectsChart;
+
+function chartColors() {
+  const style = getComputedStyle(root);
+  return {
+    text: style.getPropertyValue("--text").trim(),
+    surface: style.getPropertyValue("--surface").trim(),
+  };
+}
+
+async function loadEctsChart() {
+  try {
+    const response = await fetch("data/ects.json");
+    if (!response.ok) throw new Error(response.status);
+    const data = await response.json();
+
+    // Tabelle für Screenreader füllen
+    const tbody = document.querySelector("#ects-table tbody");
+    tbody.replaceChildren(
+      ...data.groups.map((group) => {
+        const row = document.createElement("tr");
+        row.append(createElement("td", "", group.name), createElement("td", "", String(group.ects)));
+        return row;
+      })
+    );
+
+    if (typeof Chart === "undefined") return; // Bibliothek nicht geladen: Tabelle bleibt sichtbar
+    document.querySelector("#ects-table").classList.add("visually-hidden");
+
+    const colors = chartColors();
+    ectsChart = new Chart(document.querySelector("#ects-chart"), {
+      type: "doughnut",
+      data: {
+        labels: data.groups.map((group) => group.name),
+        datasets: [
+          {
+            data: data.groups.map((group) => group.ects),
+            backgroundColor: ["#1f6f55", "#2a9d78", "#5cc49c", "#9ad9be", "#c9a227", "#e3c76b", "#8aa39a"],
+            borderColor: colors.surface,
+            borderWidth: 3,
+          },
+        ],
+      },
+      options: {
+        maintainAspectRatio: false,
+        animation: reduceMotion ? false : { duration: 1000 },
+        plugins: {
+          legend: { position: "bottom", labels: { color: colors.text, boxWidth: 14 } },
+          tooltip: { callbacks: { label: (item) => ` ${item.label}: ${item.raw} ECTS` } },
+        },
+      },
+    });
+  } catch {
+    document.querySelector(".chart-box").replaceChildren(createElement("p", "note", "Das Diagramm konnte nicht geladen werden."));
+  }
+}
+loadEctsChart();
+
+// Diagrammfarben beim Wechsel des Farbschemas anpassen
+themeButton.addEventListener("click", () => {
+  if (!ectsChart) return;
+  const colors = chartColors();
+  ectsChart.options.plugins.legend.labels.color = colors.text;
+  ectsChart.data.datasets[0].borderColor = colors.surface;
+  ectsChart.update();
 });
 
 // ===== E-Mail-Adresse kopieren =====
@@ -127,14 +240,51 @@ document.querySelector("#copy-button").addEventListener("click", async () => {
   }
 });
 
-// ===== Kontaktformular: öffnet das E-Mail-Programm =====
-document.querySelector("#contact-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const name = document.querySelector("#name").value;
-  const message = document.querySelector("#message").value;
-  const subject = encodeURIComponent("Nachricht von " + name);
-  const body = encodeURIComponent(message);
+// ===== Kontaktformular prüfen und E-Mail-Programm öffnen =====
+const form = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
 
+const rules = {
+  name: { check: (value) => value.length >= 2, message: "Bitte gib deinen Namen ein (mindestens 2 Zeichen)." },
+  email: {
+    check: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value),
+    message: "Bitte gib eine gültige E-Mail-Adresse ein, z. B. name@beispiel.ch.",
+  },
+  message: { check: (value) => value.length >= 10, message: "Bitte schreib eine Nachricht mit mindestens 10 Zeichen." },
+};
+
+function validateField(field) {
+  const rule = rules[field.name];
+  const valid = rule.check(field.value.trim());
+  document.querySelector(`#${field.id}-error`).textContent = valid ? "" : rule.message;
+  field.setAttribute("aria-invalid", !valid);
+  return valid;
+}
+
+const fields = [...form.elements].filter((element) => element.name in rules);
+
+fields.forEach((field) => {
+  // Erst beim Verlassen prüfen, danach bei jeder Eingabe neu
+  field.addEventListener("blur", () => validateField(field));
+  field.addEventListener("input", () => {
+    if (field.getAttribute("aria-invalid") === "true") validateField(field);
+  });
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const results = fields.map(validateField);
+  const firstInvalid = fields[results.indexOf(false)];
+
+  if (firstInvalid) {
+    formStatus.textContent = "Bitte korrigiere die markierten Felder.";
+    firstInvalid.focus();
+    return;
+  }
+
+  const subject = encodeURIComponent("Nachricht von " + document.querySelector("#name").value.trim());
+  const body = encodeURIComponent(`${document.querySelector("#message").value.trim()}\n\nAntwort an: ${document.querySelector("#email").value.trim()}`);
   window.location.href = `mailto:ervinismajli@hotmail.com?subject=${subject}&body=${body}`;
-  document.querySelector("#form-status").textContent = "Dein E-Mail-Programm wird geöffnet.";
+  formStatus.textContent = "Dein E-Mail-Programm wird geöffnet.";
+  form.reset();
 });

@@ -1,0 +1,13 @@
+{
+  "stand": "Juli 2026",
+  "total": 180,
+  "groups": [
+    { "name": "Wirtschaftsinformatik", "ects": 45 },
+    { "name": "Vertiefung", "ects": 36 },
+    { "name": "Informatik", "ects": 21 },
+    { "name": "Wirtschaft", "ects": 18 },
+    { "name": "Projekte & Praxis", "ects": 15 },
+    { "name": "Grundlagen", "ects": 12 },
+    { "name": "Übergreifend", "ects": 6 }
+  ]
+}

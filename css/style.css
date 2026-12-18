@@ -472,6 +472,24 @@ details p {
   margin-top: 1.5rem;
 }
 
+.chart-box {
+  position: relative;
+  height: 340px;
+  max-width: 520px;
+  margin: 0 auto 1.5rem;
+}
+
+.ects-table {
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.ects-table th,
+.ects-table td {
+  padding: 0.3rem 1rem 0.3rem 0;
+  text-align: left;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -592,6 +610,26 @@ details p {
   background: var(--bg);
   color: var(--text);
   font: inherit;
+}
+
+.error {
+  min-height: 0;
+  margin: -0.25rem 0 0.25rem;
+  color: #b42318;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+:root.dark .error {
+  color: #ff9b8f;
+}
+
+.form [aria-invalid="true"] {
+  border: 2px solid #b42318;
+}
+
+:root.dark .form [aria-invalid="true"] {
+  border-color: #ff9b8f;
 }
 
 .form .button {

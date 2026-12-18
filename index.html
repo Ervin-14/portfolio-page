@@ -118,69 +118,11 @@
       </div>
       <p class="visually-hidden" id="project-count" aria-live="polite"></p>
 
-      <div class="projects">
-        <article class="card project" data-category="studium">
-          <p class="tag">Studium · Bachelorarbeit</p>
-          <h3>GenAI in der öffentlichen Verwaltung</h3>
-          <p>Ich untersuche, wie IT-Projektleitende Anwendungen mit generativer KI bewerten.</p>
-          <details>
-            <summary>Mehr erfahren</summary>
-            <p>Dafür führe ich Interviews mit Projektleitenden aus der Schweizer Verwaltung. Es geht um Anwendungen, die Dokumente zusammenfassen und aufbereiten.</p>
-          </details>
-        </article>
-
-        <article class="card project" data-category="studium">
-          <p class="tag">Studium · WPRO</p>
-          <h3>Prozessoptimierung für ein Schweizer Unternehmen</h3>
-          <p>In diesem Projekt ging es darum, die Abläufe eines Unternehmens zu verbessern.</p>
-        </article>
-
-        <article class="card project" data-category="studium">
-          <p class="tag">Studium · SPM2</p>
-          <h3>Change and Transformation Projects</h3>
-          <p>In dieser Arbeit habe ich mich mit Change-Management beschäftigt.</p>
-        </article>
-
-        <article class="card project" data-category="studium">
-          <p class="tag">Studium · Web Engineering</p>
-          <h3>Portfolio-Webseite</h3>
-          <p>Diese Seite ist mit HTML, CSS und JavaScript gebaut und läuft über GitHub Pages.</p>
-          <details>
-            <summary>Mehr erfahren</summary>
-            <p>Die Seite passt sich jeder Bildschirmgrösse an. Es gibt einen hellen und einen dunklen Modus, einen Projektfilter und Animationen. Wer „Bewegung reduzieren“ eingestellt hat, sieht keine Animationen. <a href="https://github.com/Ervin-14/portfolio-page">Code auf GitHub ansehen</a></p>
-          </details>
-        </article>
-
-        <article class="card project" data-category="praxis">
-          <p class="tag">Praxis · die Mobiliar</p>
-          <h3>Dashboards in BMC Helix</h3>
-          <p>Bei der Mobiliar habe ich Dashboards und Formulare erstellt und ausgewertet.</p>
-          <details>
-            <summary>Mehr erfahren</summary>
-            <p>Ich habe auch neue Versionen mit eigenen Testfällen getestet, Datenbanken gepflegt und alles in Jira und Confluence dokumentiert.</p>
-          </details>
-        </article>
-
-        <article class="card project" data-category="praxis">
-          <p class="tag">Praxis · Visana</p>
-          <h3>Projekt OMS</h3>
-          <p>Bei Visana habe ich im Projekt OMS neue Funktionen in Syrius getestet.</p>
-          <details>
-            <summary>Mehr erfahren</summary>
-            <p>Ich habe neue Korrespondenzen kontrolliert und Jira-Tickets mit Testfällen für Optimierungen erstellt.</p>
-          </details>
-        </article>
-
-        <article class="card project" data-category="praxis">
-          <p class="tag">Praxis · T-Systems</p>
-          <h3>Lernendenprojekte</h3>
-          <p>Während der Lehre war ich in mehreren Projekten Projektleiter oder Projektmitarbeiter.</p>
-          <details>
-            <summary>Mehr erfahren</summary>
-            <p>Ich habe bei der Gesundheitsaktion „Fit@T“ mitgearbeitet und Kundinnen und Kunden an Messen betreut. Ausserdem habe ich Präsentationen und den Social Day für die Lernenden organisiert.</p>
-          </details>
-        </article>
+      <!-- Die Karten werden von js/script.js aus data/projects.json erzeugt -->
+      <div class="projects" id="project-list" aria-busy="true">
+        <p class="note">Projekte werden geladen …</p>
       </div>
+      <noscript><p>Für die Projektliste wird JavaScript benötigt.</p></noscript>
     </section>
 
     <!-- Studium -->
@@ -193,6 +135,17 @@
           <div class="bar-fill"></div>
         </div>
         <p class="bar-label">153 von 180 ECTS (Stand Juli 2026)</p>
+
+        <h4>ECTS nach Modulgruppe</h4>
+        <div class="chart-box">
+          <canvas id="ects-chart" role="img" aria-label="Kreisdiagramm: erworbene ECTS nach Modulgruppe"></canvas>
+        </div>
+        <!-- Dieselben Zahlen als Tabelle für Screenreader und ohne JavaScript -->
+        <table class="ects-table" id="ects-table">
+          <caption>Erworbene ECTS nach Modulgruppe</caption>
+          <thead><tr><th scope="col">Modulgruppe</th><th scope="col">ECTS</th></tr></thead>
+          <tbody></tbody>
+        </table>
 
         <h4>Ausgewählte Module</h4>
         <ul class="chips">
@@ -314,12 +267,18 @@
           </p>
         </div>
 
-        <form id="contact-form" class="card form">
+        <form id="contact-form" class="card form" novalidate>
           <label for="name">Name</label>
-          <input id="name" type="text" autocomplete="name" required minlength="2">
+          <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+
+          <label for="email">Deine E-Mail-Adresse</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
 
           <label for="message">Nachricht</label>
-          <textarea id="message" rows="5" required minlength="10"></textarea>
+          <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+          <p class="error" id="message-error"></p>
 
           <button class="button" type="submit">E-Mail öffnen</button>
           <p id="form-status" class="status" role="status"></p>
@@ -334,6 +293,9 @@
 
   <a id="to-top" class="to-top" href="#top" aria-label="Nach oben">↑</a>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+          integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4"
+          crossorigin="anonymous"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
