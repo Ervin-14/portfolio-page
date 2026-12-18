@@ -8,7 +8,8 @@ Persönliche Portfolioseite für ein Modul an der Berner Fachhochschule.
 
 - `index.html`: Inhalt der Seite
 - `css/style.css`: Gestaltung, Farben und Darstellung auf Handy und Tablet
-- `js/script.js`: heller und dunkler Modus, Projektfilter, Kontaktformular
+- `js/script.js`: heller und dunkler Modus, Handy-Menü, Projektfilter, Einblende-Animationen,
+  Scroll-Fortschritt, Knopf „Nach oben“, E-Mail kopieren, Kontaktformular
 - `assets/`: Foto und Favicon
 
 ## KI-Unterstützung

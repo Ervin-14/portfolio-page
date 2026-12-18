@@ -1,43 +1,114 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ervin Ismajli – Portfolio</title>
-  <meta name="description" content="Portfolio von Ervin Ismajli, Student der Wirtschaftsinformatik an der Berner Fachhochschule.">
+  <meta name="description" content="Portfolio von Ervin Ismajli, Student der Wirtschaftsinformatik mit Vertiefung Project Management &amp; Agility an der Berner Fachhochschule.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Farbschema vor dem ersten Zeichnen setzen, damit nichts aufblitzt -->
+  <script>
+    document.documentElement.classList.remove("no-js");
+    if (localStorage.getItem("theme") === "dark" ||
+        (!localStorage.getItem("theme") && matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Direkt zum Inhalt</a>
+  <div class="progress" aria-hidden="true"></div>
 
-  <header>
-    <nav aria-label="Hauptnavigation">
+  <header class="header">
+    <a class="logo" href="#top">EI<span>.</span></a>
+
+    <nav id="menu" class="menu" aria-label="Hauptnavigation">
       <a href="#about">Über mich</a>
       <a href="#projects">Projekte</a>
+      <a href="#study">Studium</a>
       <a href="#experience">Werdegang</a>
-      <a href="#skills">Fähigkeiten</a>
       <a href="#contact">Kontakt</a>
     </nav>
-    <button id="theme-button" type="button">Dunkel</button>
+
+    <div class="header-buttons">
+      <button id="theme-button" class="icon-button" type="button" aria-label="Dunkles Farbschema" aria-pressed="false">
+        <span aria-hidden="true">◐</span>
+      </button>
+      <button id="menu-button" class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section id="about" class="intro">
-      <img src="assets/img/profil.jpg" alt="Porträt von Ervin Ismajli" width="454" height="454">
-      <div>
-        <h1>Ervin Ismajli</h1>
-        <p>
-          Ich bin 25 Jahre alt und studiere zurzeit im 7. Semester Wirtschaftsinformatik
-          an der Berner Fachhochschule, mit der Vertiefung Project Management &amp; Agility.
+  <main id="main">
+    <!-- Start -->
+    <section id="top" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Wirtschaftsinformatik · Project Management &amp; Agility</p>
+        <h1>Hallo, ich bin <span class="highlight">Ervin Ismajli</span></h1>
+        <p class="lead">
+          Ich verbinde Erfahrung aus Versicherung, Verwaltung und IT-Betrieb mit meinem Studium
+          an der Berner Fachhochschule.
         </p>
-        <p>
-          Neben Studium und Arbeit verbringe ich meine Zeit gerne mit meiner Familie und
-          meinen Freunden und spiele Fussball.
-        </p>
+        <div class="hero-actions">
+          <a class="button" href="#projects">Projekte ansehen</a>
+          <a class="button button-outline" href="#contact">Kontakt aufnehmen</a>
+        </div>
+      </div>
+      <img class="hero-photo" src="assets/img/profil.jpg" alt="Porträt von Ervin Ismajli" width="454" height="454">
+    </section>
+
+    <!-- Kennzahlen -->
+    <section class="stats" aria-label="Kennzahlen">
+      <div class="stat reveal">
+        <strong>2016</strong>
+        <span>Berufseinstieg mit der Lehre</span>
+      </div>
+      <div class="stat reveal">
+        <strong class="count" data-target="153">153</strong>
+        <span>von 180 ECTS im Studium</span>
+      </div>
+      <div class="stat reveal">
+        <strong class="count" data-target="4">4</strong>
+        <span>Arbeitgeber</span>
+      </div>
+      <div class="stat reveal">
+        <strong class="count" data-target="4">4</strong>
+        <span>Sprachen</span>
       </div>
     </section>
 
-    <section id="projects">
+    <!-- Über mich -->
+    <section id="about" class="section reveal">
+      <h2>Über mich</h2>
+      <div class="two-columns">
+        <div>
+          <p>
+            Ich bin 25 Jahre alt und studiere in Teilzeit Wirtschaftsinformatik an der Berner
+            Fachhochschule, mit der Vertiefung Project Management &amp; Agility.
+          </p>
+          <p>
+            Angefangen habe ich mit einer kaufmännischen Lehre bei T-Systems, wo ich schon in
+            Lernendenprojekten als Projektleiter und Projektmitarbeiter mitgewirkt habe. Als
+            IT-Nachwuchs bei der Mobiliar bin ich dann in die IT gewechselt.
+          </p>
+          <p>
+            Neben Studium und Arbeit verbringe ich meine Zeit gerne mit meiner Familie und
+            meinen Freunden und spiele Fussball.
+          </p>
+        </div>
+        <ul class="facts">
+          <li><span>Studium</span>BSc Wirtschaftsinformatik, BFH</li>
+          <li><span>Vertiefung</span>Project Management &amp; Agility</li>
+          <li><span>Bachelorarbeit</span>GenAI in der öffentlichen Verwaltung</li>
+          <li><span>Aktuell</span>Kundenbetreuer bei Visana</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projekte -->
+    <section id="projects" class="section reveal">
       <h2>Projekte</h2>
 
       <div class="filter" role="group" aria-label="Projekte filtern">
@@ -45,10 +116,12 @@
         <button type="button" data-filter="studium" aria-pressed="false">Studium</button>
         <button type="button" data-filter="praxis" aria-pressed="false">Praxis</button>
       </div>
+      <p class="visually-hidden" id="project-count" aria-live="polite"></p>
 
       <div class="projects">
-        <article class="project" data-category="studium">
-          <h3>Bachelorarbeit: GenAI in der Verwaltung</h3>
+        <article class="card project" data-category="studium">
+          <p class="tag">Studium · Bachelorarbeit</p>
+          <h3>GenAI in der öffentlichen Verwaltung</h3>
           <p>Wie bewerten IT-Projektleitende Anwendungen mit generativer KI?</p>
           <details>
             <summary>Mehr erfahren</summary>
@@ -56,117 +129,210 @@
           </details>
         </article>
 
-        <article class="project" data-category="studium">
+        <article class="card project" data-category="studium">
+          <p class="tag">Studium · WPRO</p>
           <h3>Prozessoptimierung für ein Schweizer Unternehmen</h3>
-          <p>Projekt im Modul WPRO.</p>
+          <p>Projekt im Modul Prozessmanagement.</p>
         </article>
 
-        <article class="project" data-category="studium">
-          <h3>Arbeit zu Change-Management</h3>
-          <p>Arbeit im Modul SPM2.</p>
+        <article class="card project" data-category="studium">
+          <p class="tag">Studium · SPM2</p>
+          <h3>Change and Transformation Projects</h3>
+          <p>Arbeit zu Change-Management in der Vertiefung Project Management &amp; Agility.</p>
         </article>
 
-        <article class="project" data-category="studium">
+        <article class="card project" data-category="studium">
+          <p class="tag">Studium · Web Engineering</p>
           <h3>Portfolio-Webseite</h3>
-          <p>Diese Seite im Modul Web Engineering, mit HTML, CSS und JavaScript.</p>
+          <p>Diese Seite mit HTML, CSS und JavaScript, veröffentlicht über GitHub Pages.</p>
           <details>
             <summary>Mehr erfahren</summary>
-            <p>Die Seite ist responsiv und wird über GitHub Pages veröffentlicht. <a href="https://github.com/Ervin-14/portfolio-page">Code auf GitHub ansehen</a></p>
+            <p>Responsiv von 320 bis 1920 Pixel, mit hellem und dunklem Modus, Projektfilter und Animationen, die bei „Bewegung reduzieren“ ausgeschaltet sind. <a href="https://github.com/Ervin-14/portfolio-page">Code auf GitHub ansehen</a></p>
           </details>
         </article>
 
-        <article class="project" data-category="praxis">
+        <article class="card project" data-category="praxis">
+          <p class="tag">Praxis · die Mobiliar</p>
           <h3>Dashboards in BMC Helix</h3>
-          <p>Dashboards und Formulare für die Mobiliar.</p>
+          <p>Dashboards und Formulare nach Auftrag erstellt und analysiert.</p>
           <details>
             <summary>Mehr erfahren</summary>
-            <p>Ich habe Dashboards nach Auftrag erstellt und analysiert, Test-Releases mit Testfällen durchgeführt und alles in Jira und Confluence dokumentiert.</p>
+            <p>Dazu gehörten Test-Releases mit eigenen Testfällen, die Pflege der Remedy-Datenbanken und die Dokumentation in Jira und Confluence.</p>
           </details>
         </article>
 
-        <article class="project" data-category="praxis">
+        <article class="card project" data-category="praxis">
+          <p class="tag">Praxis · Visana</p>
           <h3>Projekt OMS</h3>
-          <p>Tests in der Syrius-Umgebung bei Visana.</p>
+          <p>Tests in der Syrius-Testumgebung.</p>
           <details>
             <summary>Mehr erfahren</summary>
             <p>Ich habe neue Korrespondenzen kontrolliert und Jira-Tickets mit Testfällen für Optimierungen erstellt.</p>
           </details>
         </article>
+
+        <article class="card project" data-category="praxis">
+          <p class="tag">Praxis · T-Systems</p>
+          <h3>Lernendenprojekte</h3>
+          <p>Als Projektleiter und Projektmitarbeiter während der Lehre.</p>
+          <details>
+            <summary>Mehr erfahren</summary>
+            <p>Mitarbeit an der Gesundheitsaktion „Fit@T“, Kundenbetreuung an Messen (BAM, tunbern) sowie Organisation von Präsentationsmeetings und des Social Days für die Lernenden.</p>
+          </details>
+        </article>
       </div>
     </section>
 
-    <section id="experience">
+    <!-- Studium -->
+    <section id="study" class="section reveal">
+      <h2>Studium</h2>
+      <div class="card study">
+        <h3>BSc Wirtschaftsinformatik</h3>
+        <p>Berner Fachhochschule, Teilzeit, seit 08/2023</p>
+        <div class="bar" role="progressbar" aria-label="Studienfortschritt" aria-valuemin="0" aria-valuemax="180" aria-valuenow="153" aria-valuetext="153 von 180 ECTS">
+          <div class="bar-fill"></div>
+        </div>
+        <p class="bar-label">153 von 180 ECTS (Stand Juli 2026)</p>
+
+        <h4>Ausgewählte Module</h4>
+        <ul class="chips">
+          <li class="chip chip-strong">Agile Frameworks and Organizations</li>
+          <li class="chip chip-strong">Change and Transformation Projects</li>
+          <li class="chip chip-strong">Project Management in Digitalization and Innovation</li>
+          <li class="chip">Requirements Engineering</li>
+          <li class="chip">Prozessmanagement</li>
+          <li class="chip">IT Service Management</li>
+          <li class="chip">Software Engineering</li>
+          <li class="chip">Data Management &amp; Data Analysis</li>
+          <li class="chip">Applied Artificial Intelligence</li>
+          <li class="chip">UX &amp; UI Design</li>
+          <li class="chip">Cybersecurity</li>
+          <li class="chip">Governance of Enterprise IT</li>
+        </ul>
+        <p class="note">Hervorgehoben: Vertiefung Project Management &amp; Agility</p>
+      </div>
+    </section>
+
+    <!-- Werdegang -->
+    <section id="experience" class="section reveal">
       <h2>Werdegang</h2>
+      <div class="two-columns">
+        <div>
+          <h3>Arbeit</h3>
+          <ol class="timeline">
+            <li>
+              <p class="date">09/2026 – heute</p>
+              <h4>Kundenbetreuer (temporär)</h4>
+              <p class="place">Visana</p>
+              <p>Mutationen von Stammdaten, Anliegen zu Franchise und Modellwechsel, allgemeine Produktauskünfte.</p>
+            </li>
+            <li>
+              <p class="date">08/2023 – 10/2025</p>
+              <h4>IT-Nachwuchs (60 %)</h4>
+              <p class="place">die Mobiliar, Bern</p>
+              <p>BMC Helix, REST-APIs mit Postman, Incident- und Change-Management, Service Desk.</p>
+            </li>
+            <li>
+              <p class="date">01/2021 – 06/2023</p>
+              <h4>Sachbearbeiter In-/Exkasso</h4>
+              <p class="place">Visana Services AG, Bern</p>
+              <p>Zahlungsverkehr in Syrius, Auskünfte an Kundschaft und Partner, Projekt OMS.</p>
+            </li>
+            <li>
+              <p class="date">10/2019 – 08/2020</p>
+              <h4>Sachbearbeiter Stammdaten</h4>
+              <p class="place">Eidgenössische Steuerverwaltung, Bern</p>
+              <p>Pflege von Partnerdaten und Validierung von Mehrwertsteuer-Formularen.</p>
+            </li>
+            <li>
+              <p class="date">08/2016 – 07/2019</p>
+              <h4>Lehre als Kaufmann EFZ</h4>
+              <p class="place">T-Systems Schweiz AG, Zollikofen</p>
+              <p>Human Resources, SAP, Procurement und Facility Management.</p>
+            </li>
+          </ol>
+        </div>
 
-      <h3>Arbeit</h3>
-      <dl>
-        <dt>09/2026 – heute</dt>
-        <dd><strong>Kundenbetreuer (temporär)</strong>, Visana<br>Mutationen von Stammdaten, Anliegen zu Franchise und Modellwechsel, allgemeine Produktauskünfte</dd>
+        <div>
+          <h3>Ausbildung</h3>
+          <ol class="timeline">
+            <li>
+              <p class="date">08/2023 – heute</p>
+              <h4>BSc Wirtschaftsinformatik</h4>
+              <p class="place">Berner Fachhochschule</p>
+            </li>
+            <li>
+              <p class="date">08/2020 – 07/2021</p>
+              <h4>Berufsmaturität Typ Wirtschaft</h4>
+              <p class="place">WKS KV Bern</p>
+            </li>
+            <li>
+              <p class="date">08/2016 – 07/2019</p>
+              <h4>Kaufmann E-Profil</h4>
+              <p class="place">WKS KV Bern</p>
+            </li>
+          </ol>
 
-        <dt>08/2023 – 10/2025</dt>
-        <dd><strong>IT-Nachwuchs (60 %)</strong>, die Mobiliar<br>BMC Helix, REST-APIs mit Postman, Incident- und Change-Management</dd>
+          <h3>Fähigkeiten</h3>
+          <ul class="chips">
+            <li class="chip">BMC Helix</li>
+            <li class="chip">Jira &amp; Confluence</li>
+            <li class="chip">SQL</li>
+            <li class="chip">REST-APIs</li>
+            <li class="chip">SAP</li>
+            <li class="chip">Syrius</li>
+            <li class="chip">Kanban</li>
+            <li class="chip">Requirements Engineering</li>
+            <li class="chip">HTML, CSS, JavaScript</li>
+          </ul>
 
-        <dt>01/2021 – 06/2023</dt>
-        <dd><strong>Sachbearbeiter In-/Exkasso</strong>, Visana<br>Zahlungsverkehr und Auskünfte an Kundschaft und Partner</dd>
-
-        <dt>10/2019 – 08/2020</dt>
-        <dd><strong>Sachbearbeiter Stammdaten</strong>, Eidgenössische Steuerverwaltung<br>Pflege von Partnerdaten in Steuerapplikationen</dd>
-
-        <dt>08/2016 – 07/2019</dt>
-        <dd><strong>Lehre als Kaufmann EFZ</strong>, T-Systems Schweiz<br>Human Resources, SAP, Procurement und Facility Management</dd>
-      </dl>
-
-      <h3>Ausbildung</h3>
-      <dl>
-        <dt>08/2023 – heute</dt>
-        <dd><strong>BSc Wirtschaftsinformatik</strong>, Vertiefung Project Management &amp; Agility, Berner Fachhochschule</dd>
-
-        <dt>08/2020 – 07/2021</dt>
-        <dd><strong>Berufsmaturität Typ Wirtschaft</strong>, WKS KV Bern</dd>
-
-        <dt>08/2016 – 07/2019</dt>
-        <dd><strong>Kaufmann E-Profil</strong>, WKS KV Bern</dd>
-      </dl>
+          <h3>Sprachen</h3>
+          <ul class="languages">
+            <li>Deutsch <span>Muttersprache</span></li>
+            <li>Albanisch <span>Muttersprache</span></li>
+            <li>Englisch <span>B2, Cambridge First (2021)</span></li>
+            <li>Französisch <span>B1, DELF (2019)</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section id="skills">
-      <h2>Fähigkeiten</h2>
-      <dl>
-        <dt>IT</dt>
-        <dd>SQL, REST-APIs, HTML, CSS, JavaScript, Git</dd>
-        <dt>Programme</dt>
-        <dd>BMC Helix, CMDB, SAP, Syrius, Jira, Confluence, MS Office</dd>
-        <dt>Methoden</dt>
-        <dd>Agiles Arbeiten, Kanban, Requirements Engineering</dd>
-        <dt>Sprachen</dt>
-        <dd>Deutsch und Albanisch (Muttersprachen), Englisch (B2), Französisch (B1)</dd>
-      </dl>
-    </section>
-
-    <section id="contact">
+    <!-- Kontakt -->
+    <section id="contact" class="section reveal">
       <h2>Kontakt</h2>
-      <p>
-        Schreib mir über das Formular oder besuche mich auf
-        <a href="https://www.linkedin.com/in/ervin-ismajli-2b9947173/">LinkedIn</a> und
-        <a href="https://github.com/Ervin-14">GitHub</a>.
-      </p>
+      <div class="two-columns">
+        <div>
+          <p>Schreib mir eine Nachricht oder vernetze dich mit mir.</p>
+          <p class="email">
+            <a href="mailto:ervinismajli@hotmail.com">ervinismajli@hotmail.com</a>
+            <button id="copy-button" class="small-button" type="button">Kopieren</button>
+          </p>
+          <p id="copy-status" class="status" role="status"></p>
+          <p>
+            <a href="https://www.linkedin.com/in/ervin-ismajli-2b9947173/">LinkedIn-Profil</a> ·
+            <a href="https://github.com/Ervin-14">GitHub-Profil</a>
+          </p>
+        </div>
 
-      <form id="contact-form">
-        <label for="name">Name</label>
-        <input id="name" type="text" autocomplete="name" required>
+        <form id="contact-form" class="card form">
+          <label for="name">Name</label>
+          <input id="name" type="text" autocomplete="name" required minlength="2">
 
-        <label for="message">Nachricht</label>
-        <textarea id="message" rows="5" required minlength="10"></textarea>
+          <label for="message">Nachricht</label>
+          <textarea id="message" rows="5" required minlength="10"></textarea>
 
-        <button type="submit">E-Mail öffnen</button>
-        <p id="form-status" role="status"></p>
-      </form>
+          <button class="button" type="submit">E-Mail öffnen</button>
+          <p id="form-status" class="status" role="status"></p>
+        </form>
+      </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="footer">
     <p>© 2026 Ervin Ismajli</p>
   </footer>
+
+  <a id="to-top" class="to-top" href="#top" aria-label="Nach oben">↑</a>
 
   <script src="js/script.js"></script>
 </body>
